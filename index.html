@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Birthday Surprise 🎉</title>
+
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: white;
+}
+
+.box {
+  margin-top: 80px;
+  animation: fadeIn 0.6s ease;
+}
+
+input, button {
+  padding: 12px;
+  margin: 10px;
+  border-radius: 10px;
+  border: none;
+  font-size: 14px;
+}
+
+input {
+  background: #1e293b;
+  color: white;
+}
+
+button {
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #3b82f6;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  border: 2px solid rgba(255,255,255,0.2);
+  padding: 20px;
+  margin: 20px;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+}
+
+img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid white;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="box">
+  <h2>Hello 👀</h2>
+  <p>I’m so broke… so here’s a low-budget but high-effort birthday surprise 💀</p>
+  <p>Before anything… what is your name?</p>
+  <input id="nameInput">
+  <br>
+  <button onclick="nextPage1()">Continue</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="box" style="display:none;">
+  <h2 id="welcomeText"></h2>
+  <button onclick="showInterview()">Continue</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="box" style="display:none;">
+  <h2>🎤 Interview Time</h2>
+  <p>Don't lie 😏</p>
+  <input id="height" placeholder="Your height">
+  <input id="age" placeholder="Your age">
+  <input id="job" placeholder="Occupation">
+  <input id="talent" placeholder="Your talent 💀">
+  <br>
+  <button onclick="showLicense()">Submit</button>
+</div>
+
+<!-- LICENSE -->
+<div id="page4" class="box" style="display:none;">
+  <h2>🚗 Driver's License</h2>
+  <div class="card">
+    <img src="https://img.sanishtech.com/u/4fd650128d4cf61f491cdde2b1734848.jpeg">
+    <p id="licenseText"></p>
+  </div>
+  <button onclick="showMax()">Proceed 🏎️</button>
+</div>
+
+<!-- MAX PAGE -->
+<div id="pageMax" class="box" style="display:none;">
+  <h2>🏎️ Driver Status</h2>
+  <p id="maxText"></p>
+  <button onclick="startRace()">Proceed to Race 🏁</button>
+</div>
+
+<!-- RACE -->
+<div id="page5" class="box" style="display:none;">
+  <h2>🏁 Grand Prix of Turning 19</h2>
+  <p id="raceText"></p>
+  <button onclick="musicPage()">Continue</button>
+</div>
+
+<!-- MUSIC -->
+<div id="page6" class="box" style="display:none;">
+  <h2>🎧 Your Vibe</h2>
+  <p>Favorite song: Me Again</p>
+  <button onclick="playSong()">Play your song 🎶</button>
+  <br><br>
+  <button onclick="finalPage()">Finish</button>
+</div>
+
+<!-- FINAL -->
+<div id="page7" class="box" style="display:none;">
+  <h2>❤️ Happy 19th Birthday</h2>
+  <p>You’re annoying… but I wouldn’t replace you 😌</p>
+  <p>Now go treat me 💅</p>
+  <button onclick="showSurprise()">Last Surprise 👀</button>
+</div>
+
+<!-- SURPRISE -->
+<div id="surprisePage" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:black;">
+  <img src="https://img.sanishtech.com/u/423289f4b1d238139a5e5ae6f3be8604.png"
+       style="width:100%; height:100%; object-fit:cover;">
+  <div style="position:absolute; bottom:20px; right:20px; color:white;
+              font-size:22px; background:rgba(0,0,0,0.7);
+              padding:12px; border-radius:12px;">
+    I’ll never let you forget this 😏
+  </div>
+</div>
+
+<script>
+let name;
+
+function nextPage1() {
+  name = document.getElementById("nameInput").value;
+  document.getElementById("page1").style.display = "none";
+  document.getElementById("page2").style.display = "block";
+  document.getElementById("welcomeText").innerHTML =
+    "Ohhh so " + name + " showed up 😏<br>Birthday boy is here 🎉<br>19?? Grandpa 👴";
+}
+
+function showInterview() {
+  document.getElementById("page2").style.display = "none";
+  document.getElementById("page3").style.display = "block";
+}
+
+function showLicense() {
+  let height = document.getElementById("height").value;
+  let age = document.getElementById("age").value;
+  let job = document.getElementById("job").value;
+  let talent = document.getElementById("talent").value;
+
+  document.getElementById("page3").style.display = "none";
+  document.getElementById("page4").style.display = "block";
+
+  document.getElementById("licenseText").innerHTML =
+    "<b>INDIA DRIVER LICENSE 🇮🇳</b><br><br>" +
+    "Name: " + name + "<br>" +
+    "License No: IND-" + Math.floor(Math.random()*100000) + "<br>" +
+    "Age: " + age + "<br>" +
+    "Height: " + height + "<br>" +
+    "Occupation: " + job + "<br>" +
+    "Special Skill: " + talent + "<br>" +
+    "Class: Chaos Driver<br>" +
+    "Status: Approved ✅";
+}
+
+function showMax() {
+  document.getElementById("page4").style.display = "none";
+  document.getElementById("pageMax").style.display = "block";
+
+  document.getElementById("maxText").innerHTML =
+    name + " is officially certified...<br><br>" +
+    "Driving Level: On par with legends 😏<br>" +
+    "Status: Basically Max Verstappen’s competition 🏆<br>" +
+    "Some say… even better (sources: me)";
+}
+
+function startRace() {
+  document.getElementById("pageMax").style.display = "none";
+  document.getElementById("page5").style.display = "block";
+
+  document.getElementById("raceText").innerHTML = "Loading race... 🏎️";
+
+  setTimeout(() => {
+    document.getElementById("raceText").innerHTML =
+      "Driver: " + name + "<br>" +
+      "Team: No Brain Racing 💀<br><br>" +
+      "Lights out and away we gooooo 🏁<br>" +
+      "Lap 1: Confused<br>" +
+      "Lap 10: Life crisis<br>" +
+      "Lap 19: Still alive<br><br>" +
+      "FINAL RESULT: P1 🏆";
+  }, 1500);
+}
+
+function musicPage() {
+  document.getElementById("page5").style.display = "none";
+  document.getElementById("page6").style.display = "block";
+}
+
+function playSong() {
+  window.open("https://www.youtube.com/watch?v=xBPC6sn_Piw", "_blank");
+}
+
+function finalPage() {
+  document.getElementById("page6").style.display = "none";
+  document.getElementById("page7").style.display = "block";
+}
+
+function showSurprise() {
+  document.getElementById("page7").style.display = "none";
+  document.getElementById("surprisePage").style.display = "block";
+}
+</script>
+
+</body>
+</h
